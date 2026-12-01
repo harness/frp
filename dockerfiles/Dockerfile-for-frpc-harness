@@ -9,7 +9,7 @@ RUN make frpc
 
 FROM alpine:3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
 
-RUN apk add --no-cache gettext
+RUN apk update && apk upgrade --no-cache && apk add --no-cache gettext
 
 COPY --from=building /building/bin/frpc /usr/bin/frpc
 COPY --from=building /building/dockerfiles/frpc.ini.docker /etc/frp/frpc.ini
