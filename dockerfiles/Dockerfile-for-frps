@@ -1,4 +1,4 @@
-FROM golang:1.26.10-bookworm@sha256:632dff7351799a5a9954a48dc06670ade72ee44e8c351cdc0e5a57af2fea21af AS building
+FROM golang:1.26.11-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52 AS building
 
 COPY . /building
 WORKDIR /building
@@ -8,6 +8,8 @@ RUN git config --global --add safe.directory '*'
 RUN make frps
 
 FROM alpine:3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+
+RUN apk update && apk upgrade --no-cache
 
 COPY --from=building /building/bin/frps /usr/bin/frps
 
